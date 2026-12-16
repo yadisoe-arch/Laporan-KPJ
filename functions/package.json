@@ -1,0 +1,16 @@
+{
+  "name": "laporan-kpj-functions",
+  "private": true,
+  "engines": {
+    "node": "22"
+  },
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test",
+    "create-admin": "node scripts/create-admin.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.7.0",
+    "firebase-functions": "^7.4.1"
+  }
+}

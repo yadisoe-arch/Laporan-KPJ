@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /artifacts/{appId}/public/data/{document=**} {
+      allow read, write: if request.auth != null
+        && request.auth.token.appUser == true
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.disabled == false
+        && request.auth.token.sessionVersion == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.sessionVersion;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

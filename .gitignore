@@ -1,0 +1,5 @@
+functions/node_modules/
+functions/.runtimeconfig.json
+npm-debug.log*
+node_modules/
+dist/
